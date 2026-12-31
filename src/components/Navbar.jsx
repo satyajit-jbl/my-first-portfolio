@@ -193,7 +193,7 @@ export const Navbar = () => {
     const menuOpen = () => setIsOpen(!isOpen);
 
     const links = [
-        { name: "Home", to: "/#home" },
+        { name: "Home1", to: "/#home" },
         { name: "Tech", to: "/#tech" },
         { name: "Projects", to: "/#projects" },
         { name: "About Me", to: "/#about" },
