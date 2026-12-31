@@ -1,62 +1,33 @@
-// // import ProjectCard from "./ProjectCard";
-// // import { projectsData } from "./projectsData";
-
-// // export const Projects = () => {
-// //   return (
-// //     <div id="projects" className="flex min-h-screen w-full flex-col items-center justify-center gap-16 p-4 md:px-12">
-// //       <h1 className="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent text-4xl md:text-6xl mb-10">Some Projects I have done</h1>
-// //       {/* <h1 className="text-3xl sm:text-4xl md:text-5xl font-light text-white">Some Projects I have done</h1> */}
-// //       <div className="flex flex-col gap-16 w-full max-w-5xl text-white">
-// //         {projectsData.map((project, index) => (
-// //           <ProjectCard key={index} project={project} />
-// //         ))}
-// //       </div>
-// //     </div>
-// //   );
-// // };
-
-// import ProjectCard from "./ProjectCard";
-// import { projectsData } from "./projectsData";
-
-// export const Projects = () => {
-//   return (
-//     <div
-//       id="projects"
-//       className="min-h-screen w-full flex flex-col items-center justify-center gap-16 p-4 md:px-12"
-//     >
-//       <h1 className="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent text-4xl md:text-6xl mb-10">
-//         Some Projects I have done
-//       </h1>
-
-//       {/* Grid container */}
-//       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 w-full  text-white">
-//         {projectsData.map((project, index) => (
-//           <ProjectCard key={index} project={project} />
-//         ))}
-//       </div>
-//     </div>
-//   );
-// };
-
 import ProjectCard from "./ProjectCard";
 import { projectsData } from "./projectsData";
 
 export const Projects = () => {
   return (
-    <div
+    <section
       id="projects"
-      className="min-h-screen w-full flex flex-col items-center justify-center gap-16 p-4 md:px-12"
+      className="border-t border-[#252A34] bg-[#0B0D10]"
     >
-      <h1 className="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent text-4xl md:text-6xl mb-10">
-        Some Projects I have done
-      </h1>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-28">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <p className="text-sm font-medium text-[#C8A25A] mb-3">
+              Selected Work
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-[#F2EFE9]">
+              Projects I’ve built.
+            </h2>
+          </div>
+          <p className="text-sm text-[#7D7A72] max-w-sm">
+            Full-stack web applications covering marketplaces, reviews, adoption workflows, and real-time messaging.
+          </p>
+        </div>
 
-      {/* Grid container */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 w-full max-w-7xl justify-items-center text-white">
-        {projectsData.map((project, index) => (
-          <ProjectCard key={index} project={project} />
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {projectsData.map((project, index) => (
+            <ProjectCard key={project.projectsName} project={project} index={index} />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

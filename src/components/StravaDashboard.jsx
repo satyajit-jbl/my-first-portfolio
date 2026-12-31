@@ -328,19 +328,18 @@ export default function StravaDashboard() {
   }, [filteredActivities]);
 
   return (
-    <div className="min-h-screen text-gray-200 py-12 px-6 md:px-12">
+    <div className="min-h-screen text-[#F2EFE9] py-4 sm:py-6 px-0 sm:px-4">
       {/* Header */}
-      <header className="text-center mb-8">
-        <h1 className="text-3xl md:text-5xl font-bold text-yellow-400 mb-2">🏃 Strava Dashboard</h1>
-        <p className="text-gray-400 max-w-xl mx-auto">
-          Welcome to my Strava Dashboard! Track all my running, cycling, and other activities
-          directly from my Strava profile.
+      <header className="mb-6 pb-4 border-b border-[#252A34]">
+        <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9] mb-2">Strava Dashboard</h1>
+        <p className="text-sm sm:text-base text-[#B3AFA6] max-w-2xl">
+          Track all my running, cycling, and other activities directly from my Strava profile.
         </p>
       </header>
 
       {/* Summary */}
       {!loading && filteredActivities.length > 0 && (
-        <div className="bg-gray-800/50 rounded-3xl p-6 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+        <div className="rounded-xl border border-[#252A34] bg-[#12151B] p-4 sm:p-6 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
           <div className="bg-gray-700/50 p-4 rounded-2xl">
             <p className="text-gray-400 text-sm">Total Distance</p>
             <p className="text-yellow-400 text-xl font-bold">{summary.totalDistance} km</p>
@@ -360,8 +359,8 @@ export default function StravaDashboard() {
 
       {/* Activity Chart */}
       {!loading && filteredActivities.length > 0 && (
-        <div className="rounded-3xl p-6 mb-8">
-          <h2 className="text-xl font-semibold text-yellow-400 mb-4 text-center">📊 Activity Overview</h2>
+        <div className="rounded-xl border border-[#252A34] bg-[#12151B] p-4 sm:p-6 mb-6">
+          <h2 className="font-display text-lg sm:text-xl font-medium text-[#C8A25A] mb-4">Activity Overview</h2>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart
               data={[...filteredActivities]
@@ -395,8 +394,8 @@ export default function StravaDashboard() {
       )}
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4 flex-wrap">
-        <div className="flex gap-2 items-center">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-3 sm:gap-4 flex-wrap">
+        <div className="flex gap-2 items-center flex-wrap">
           <label htmlFor="type" className="text-gray-300 font-medium">Activity Type:</label>
           <select
             id="type"

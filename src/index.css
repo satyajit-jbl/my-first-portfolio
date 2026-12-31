@@ -2,20 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
-*{
-    font-family: 'Poppins';
-    scroll-behavior: smooth;
+:root {
+  --bg-obsidian: #0B0D10;
+  --bg-surface: #12151B;
+  --bg-elevated: #171B22;
+  --border-hairline: #252A34;
+  --accent-brass: #C8A25A;
+  --accent-brass-light: #D9B66F;
+  --text-ivory: #F2EFE9;
+  --text-secondary: #B3AFA6;
+  --text-muted: #7D7A72;
 }
 
-::-webkit-scrollbar{
-    width: 20px;
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
-::-webkit-scrollbar-track{
-    background: rgba(0,0,0,0.9);
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  overflow-x: hidden;
+  letter-spacing: 0.01em;
 }
-::-webkit-scrollbar-thumb{
-    background: linear-gradient(to bottom, rgb(0,62,196), rgb(164,0,153));
+
+h1, h2, h3, .font-display {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Refined thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B303A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A25A;
+}
+
+.modal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(200, 162, 90, 0.35);
+  border-radius: 3px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 162, 90, 0.6);
 }
 
 @keyframes marquee {
@@ -24,29 +87,8 @@
 }
 
 .animate-marquee {
-  animation: marquee 20s linear infinite;
+  animation: marquee 28s linear infinite;
 }
-
-
-/* Add this in your global CSS (e.g., index.css or globals.css) */
-.modal-scrollbar::-webkit-scrollbar {
-  width: 6px; /* thin scrollbar */
-}
-
-.modal-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1); /* track color */
-  border-radius: 3px;
-}
-
-.modal-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4); /* thumb color */
-  border-radius: 3px;
-}
-
-.modal-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.6); /* hover effect */
-}
-
 
 @keyframes gradient {
   0% { background-position: 0% 50%; }
@@ -56,14 +98,13 @@
 
 .animate-gradient {
   background-size: 300% 300%;
-  animation: gradient 12s ease infinite;
+  animation: gradient 14s ease infinite;
 }
-
 
 /* Coin Flip 3D Animation */
 .flip-card-inner {
   transform-style: preserve-3d;
-  transition: transform 0.7s ease-in-out;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .rotate-y-180 {
@@ -76,96 +117,79 @@
   position: absolute;
   inset: 0;
   border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .flip-card-back {
   transform: rotateY(180deg);
 }
 
-/* Give subtle 3D illusion */
-.flip-card-front,
-.flip-card-back {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-}
-
 @media (hover: hover) {
   .flip-card-inner:hover {
-    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+    box-shadow: 0 12px 28px rgba(200, 162, 90, 0.22);
   }
 }
 
-/* for coin rotaion */
 .perspective {
   perspective: 1000px;
 }
 
 .flip-card {
   transform-style: preserve-3d;
-  transition: transform 0.7s;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .perspective:hover .flip-card {
   transform: rotateY(180deg);
 }
 
-.flip-card-front,
-.flip-card-back {
-  backface-visibility: hidden;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 0.5rem; 
-}
-
-.flip-card-back {
-  transform: rotateY(180deg);
-}
-
-/* React DatePicker To match dark-blue gradient theme */
-
+/* React DatePicker — Obsidian & Brass theme */
 .react-datepicker {
-  background-color: #0f1724 !important;
-  border: 1px solid #1e3a8a !important;
-  color: #e0e7ff !important;
+  background-color: #12151B !important;
+  border: 1px solid #252A34 !important;
+  color: #F2EFE9 !important;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
 }
 
 .react-datepicker__header {
-  background-color: #0b1220 !important;
-  border-bottom: 1px solid #1e3a8a !important;
+  background-color: #0B0D10 !important;
+  border-bottom: 1px solid #252A34 !important;
 }
 
 .react-datepicker__day,
 .react-datepicker__current-month,
 .react-datepicker__day-name {
-  color: #e0e7ff !important;
+  color: #F2EFE9 !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #252A34 !important;
 }
 
 .react-datepicker__day--selected,
 .react-datepicker__day--keyboard-selected {
-  background: linear-gradient(145deg, #3b82f6, #06b6d4) !important;
-  color: black !important;
+  background: #C8A25A !important;
+  color: #0B0D10 !important;
+  font-weight: 600 !important;
 }
 
-
-/* 🌙 Dark theme fix for SweetAlert2 select dropdown */
+/* SweetAlert2 select — Obsidian & Brass theme */
 .swal2-select {
-  background-color: #0f172a !important; /* dark bg (same as your modal) */
-  color: #f8fafc !important; /* white text */
-  border: 1px solid #334155 !important; /* slate border */
-  border-radius: 0.5rem !important; /* rounded */
+  background-color: #12151B !important;
+  color: #F2EFE9 !important;
+  border: 1px solid #252A34 !important;
+  border-radius: 0.5rem !important;
   padding: 0.5rem !important;
   font-size: 0.95rem !important;
-  appearance: none !important; /* remove default arrow style */
+  appearance: none !important;
 }
 
 .swal2-select:focus {
   outline: none !important;
-  box-shadow: 0 0 0 2px #facc15 !important; /* yellow focus ring */
+  box-shadow: 0 0 0 2px #C8A25A !important;
 }
 
 .swal2-select option {
-  background-color: #1e293b !important; /* slate-800 for dropdown items */
-  color: #f8fafc !important;
+  background-color: #171B22 !important;
+  color: #F2EFE9 !important;
 }

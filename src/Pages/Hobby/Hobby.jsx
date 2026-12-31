@@ -1,125 +1,7 @@
-// import { motion } from "framer-motion";
-// import Slider from "react-slick";
-// import "slick-carousel/slick/slick.css";
-// import "slick-carousel/slick/slick-theme.css";
-// import { Link } from "react-router-dom";
-
-
-// const hobbies = [
-//   {
-//     title: "Philately",
-//     description: "Exploring the world through stamps, collecting unique stories from across the globe.",
-//     image: "/assets/philately.jpg",
-//     link: "/philately",
-//   },
-//   {
-//     title: "Numismatics",
-//     description: "Passionate about coins and currencies, each holding a piece of history.",
-//     image: "/assets/numismatics.jpg",
-//     link: "/numismatics",
-//   },
-//   {
-//     title: "Planted Tank",
-//     description: "Creating lush underwater ecosystems combining nature and creativity.",
-//     image: "/assets/plantedtank.jpg",
-//     link: "/planted-tank",
-//   },
-//   {
-//     title: "Running",
-//     description: "Chasing goals, endurance, and freedom through the art of long-distance running.",
-//     image: "/assets/run.jpg",
-//     link: "/Marathon",
-//   },
-// ];
-
-// const achievements = [
-//   { img: "/assets/achieve1.jpg", caption: "Completed Half Marathon 2024" },
-//   { img: "/assets/achieve2.jpg", caption: "National Stamp Expo 2023" },
-//   { img: "/assets/achieve3.jpg", caption: "Planted Tank Award 2022" },
-// ];
-
-// export const Hobby = () => {
-//   const settings = {
-//     dots: true,
-//     infinite: true,
-//     autoplay: true,
-//     autoplaySpeed: 3000,
-//     slidesToShow: 1,
-//     slidesToScroll: 1,
-//     arrows: false,
-//   };
-
-//   return (
-//     // <div className="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white min-h-screen">
-//     <div className=" text-white min-h-screen">
-//       {/* Hero Section */}
-//       <section className="text-center py-16">
-//         <motion.h1
-//           initial={{ opacity: 0, y: -30 }}
-//           animate={{ opacity: 1, y: 0 }}
-//           transition={{ duration: 0.8 }}
-//           className="text-5xl font-bold bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent mt-10"
-//         >
-//           My Hobbies
-//         </motion.h1>
-//         <p className="mt-4 text-lg opacity-80 max-w-2xl mx-auto">
-//           Beyond coding, I explore passions that inspire creativity, discipline, and joy.
-//           Here are some of the hobbies that shape me.
-//         </p>
-//       </section>
-
-//       {/* Achievements Carousel */}
-//       {/* <section className="max-w-3xl mx-auto mb-16">
-//         <Slider {...settings}>
-//           {achievements.map((ach, idx) => (
-//             <div key={idx} className="px-6">
-//               <div className="rounded-xl overflow-hidden shadow-lg">
-//                 <img
-//                   src={ach.img}
-//                   alt={ach.caption}
-//                   className="w-full h-64 object-cover"
-//                 />
-//                 <p className="text-center py-4 bg-black/70">{ach.caption}</p>
-//               </div>
-//             </div>
-//           ))}
-//         </Slider>
-//       </section> */}
-
-//       {/* Hobby Cards */}
-//       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-8 pb-20">
-//         {hobbies.map((hobby, index) => (
-//           <motion.div
-//             key={index}
-//             whileHover={{ scale: 1.05 }}
-//             className="bg-gray-900/80 border border-gray-700 rounded-2xl shadow-lg overflow-hidden"
-//           >
-//             <img
-//               src={hobby.image}
-//               alt={hobby.title}
-//               className="w-full h-40 object-cover"
-//             />
-//             <div className="p-5 flex flex-col justify-between h-52">
-//               <h2 className="text-xl font-semibold text-blue-400">{hobby.title}</h2>
-//               <p className="text-sm opacity-70 mt-2">{hobby.description}</p>
-//               <Link
-//                 to={hobby.link}
-//                 className="mt-4 inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-pink-500 hover:opacity-90 transition-all text-white text-center"
-//               >
-//                 Explore
-//               </Link>
-//             </div>
-//           </motion.div>
-//         ))}
-//       </section>
-//     </div>
-//   );
-// };
-
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
-// Import images from src/assets
 import philately from "../../assets/philately.jpg";
 import numismatics from "../../assets/numismatics.jpg";
 import plantedtank from "../../assets/plantedtank.jpg";
@@ -128,87 +10,111 @@ import photography from "../../assets/photography.jpg";
 
 const hobbies = [
   {
-    title: "Philately",
-    description:
-      "Exploring the world through stamps, collecting unique stories from across the globe.",
-    image: philately,
-    link: "/philately",
-  },
-  {
     title: "Numismatics",
+    subtitle: "Coins · Banknotes · Exhibitions",
     description:
-      "Passionate about coins and currencies, each holding a piece of history.",
+      "Passionate about historical coins and banknotes—each piece preserves a story of artistry, empire, and heritage.",
     image: numismatics,
     link: "/numismatics",
   },
   {
-    title: "Planted Tank",
+    title: "Philately",
+    subtitle: "Stamps · First Day Covers",
     description:
-      "Creating lush underwater ecosystems combining nature and creativity.",
-    image: plantedtank,
-    link: "/planted-tank",
+      "Exploring the world through rare stamps, first day covers, and postal exhibitions from across the globe.",
+    image: philately,
+    link: "/philately",
   },
   {
-    title: "Running",
+    title: "Marathon Running",
+    subtitle: "Events · Strava · Gear",
     description:
-      "Chasing goals, endurance, and freedom through the art of long-distance running.",
+      "Chasing goals, endurance, and discipline through long-distance road running and personal milestones.",
     image: run,
-    link: "/Marathon",
+    link: "/marathon",
   },
   {
     title: "Photography",
+    subtitle: "Nature · Culture · Portraits",
     description:
-      "Chasing goals, endurance, and freedom through the art of long-distance running.",
+      "Capturing landscapes, festivals, heritage crafts, and quiet human moments through the lens.",
     image: photography,
     link: "/photography",
+  },
+  {
+    title: "Planted Tank",
+    subtitle: "Aquascaping · Ecosystems",
+    description:
+      "Creating lush underwater ecosystems that bring together natural balance, design, and patience.",
+    image: plantedtank,
+    link: "/planted-tank",
   },
 ];
 
 export const Hobby = () => {
   return (
-    <div className="text-white min-h-screen px-8 py-16">
-      {/* Hero Section */}
-      <section className="text-center mb-16">
-        <motion.h1
-          initial={{ opacity: 0, y: -30 }}
+    <div className="min-h-screen bg-[#0B0D10] text-[#F2EFE9] pt-24 sm:pt-28 pb-20 sm:pb-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-5xl font-bold bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent mt-10"
+          transition={{ duration: 0.5 }}
+          className="max-w-2xl mb-10 sm:mb-14"
         >
-          My Hobbies
-        </motion.h1>
-        <p className="mt-4 text-lg opacity-80 max-w-2xl mx-auto">
-          Beyond coding, I explore passions that inspire creativity, discipline, and joy.
-          Here are some of the hobbies that shape me.
-        </p>
-      </section>
+          <p className="text-sm font-medium text-[#C8A25A] mb-3">
+            Personal Pursuits
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#F2EFE9]">
+            My hobbies & collections.
+          </h1>
+          <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#B3AFA6]">
+            Beyond software engineering, I explore pursuits that reward patience, curiosity, and attention to detail.
+          </p>
+        </motion.div>
 
-      {/* Hobby Cards */}
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {hobbies.map((hobby, index) => (
-          <motion.div
-            key={index}
-            whileHover={{ scale: 1.05 }}
-            className="bg-gray-900/80 border border-gray-700 rounded-2xl shadow-lg overflow-hidden cursor-pointer"
-          >
-            <img
-              src={hobby.image}
-              alt={hobby.title}
-              className="w-full h-40 object-cover"
-            />
-            <div className="p-5 flex flex-col justify-between h-52">
-              <h2 className="text-xl font-semibold text-blue-400">{hobby.title}</h2>
-              <p className="text-sm opacity-70 mt-2">{hobby.description}</p>
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+          {hobbies.map((hobby, index) => (
+            <motion.div
+              key={hobby.title}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.05 }}
+            >
               <Link
                 to={hobby.link}
-                className="mt-4 inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-pink-500 hover:opacity-90 transition-all text-white text-center"
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#252A34] bg-[#12151B] hover:border-[#C8A25A]/70 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25A]"
               >
-                Explore
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#171B22]">
+                  <img
+                    src={hobby.image}
+                    alt={hobby.title}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs text-[#C8A25A]">{hobby.subtitle}</p>
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                    <h2 className="font-display text-2xl font-medium text-[#F2EFE9]">
+                      {hobby.title}
+                    </h2>
+                    <ArrowUpRight
+                      size={17}
+                      className="text-[#7D7A72] group-hover:text-[#C8A25A] transition-colors shrink-0"
+                    />
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#B3AFA6]">
+                    {hobby.description}
+                  </p>
+                  <span className="mt-auto pt-5 text-xs font-semibold text-[#C8A25A] group-hover:text-[#D9B66F] transition-colors">
+                    Explore collection
+                  </span>
+                </div>
               </Link>
-            </div>
-          </motion.div>
-        ))}
-      </section>
+            </motion.div>
+          ))}
+        </section>
+      </div>
     </div>
   );
 };

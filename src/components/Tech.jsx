@@ -1,199 +1,118 @@
-// import { BiLogoCss3, BiLogoHtml5, BiLogoJavascript, BiLogoNodejs, BiLogoTailwindCss } from "react-icons/bi"
-// import { motion } from "framer-motion";
-
-// export const Tech = () => {
-
-//     const variants = {
-//         hidden: { opacity: 0, y: 50 },
-//         visible: { opacity: 1, y: 0 }
-//     }
-
-//     return <div id="tech" className="flex min-h-[70vh] w-full flex-col items-center justify-center gap-16 md:gap-32">
-//         <motion.h1
-//             variants={variants}
-//             initial="hidden"
-//             whileInView="visible"
-//             transition={{ duration: 0.5 }}
-//             className="text-4xl font-light text-white md:text-6xl">Technologies</motion.h1>
-//         <div className="flex flex-wrap items-center justify-center gap-10 p-5">
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoNodejs className="cursor-pointer text-[80x] text-sky-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoJavascript className="cursor-pointer text-[80x] text-orange-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoNodejs className="cursor-pointer text-[80x] text-green-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoHtml5 className="cursor-pointer text-[80x] text-orange-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoCss3 className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//             <motion.div
-//                 variants={variants}
-//                 initial="hidden"
-//                 whileInView="visible"
-//                 transition={{ duration: 0.5 }}
-//             >
-//                 <BiLogoTailwindCss className="cursor-pointer text-[80x] text-blue-500 transition-all duration-300 hover:-translate-y-5 sm:text-[100px] md:text-[120px]" />
-//             </motion.div>
-//         </div>
-//     </div>
-// }
-
-import { 
-  BiLogoCss3, 
-  BiLogoHtml5, 
-  BiLogoJavascript, 
-  BiLogoNodejs, 
-  BiLogoTailwindCss 
+import { motion } from "framer-motion";
+import {
+  BiLogoCss3,
+  BiLogoHtml5,
+  BiLogoJavascript,
+  BiLogoNodejs,
+  BiLogoTailwindCss,
 } from "react-icons/bi";
-
-import { 
-  SiReact, 
-  SiNextdotjs, 
-  SiRedux, 
-  SiPostman, 
-  SiMysql, 
-  SiPython, 
-  SiTypescript, 
-  SiExpress, 
-  SiMongodb, 
-  SiFirebase 
+import {
+  SiReact,
+  SiNextdotjs,
+  SiRedux,
+  SiPostman,
+  SiMysql,
+  SiPython,
+  SiTypescript,
+  SiExpress,
+  SiMongodb,
+  SiFirebase,
 } from "react-icons/si";
 
-import { motion } from "framer-motion";
+const tracks = [
+  {
+    title: "01. Frontend Engineering",
+    description: "Responsive interfaces built for clarity, accessibility, and smooth state flow.",
+    items: [
+      { icon: SiReact, name: "React" },
+      { icon: SiNextdotjs, name: "Next.js" },
+      { icon: SiTypescript, name: "TypeScript" },
+      { icon: BiLogoJavascript, name: "JavaScript" },
+      { icon: SiRedux, name: "Redux" },
+      { icon: BiLogoTailwindCss, name: "Tailwind CSS" },
+      { icon: BiLogoHtml5, name: "HTML5" },
+      { icon: BiLogoCss3, name: "CSS3" },
+    ],
+  },
+  {
+    title: "02. Backend & Databases",
+    description: "Structured APIs, real-time messaging, and reliable persistence layers.",
+    items: [
+      { icon: BiLogoNodejs, name: "Node.js" },
+      { icon: SiExpress, name: "Express" },
+      { icon: SiMongodb, name: "MongoDB" },
+      { icon: SiMysql, name: "MySQL" },
+      { icon: SiPython, name: "Python" },
+    ],
+  },
+  {
+    title: "03. Platforms & Tooling",
+    description: "API testing, cloud authentication, hosting, and deployment workflows.",
+    items: [
+      { icon: SiFirebase, name: "Firebase" },
+      { icon: SiPostman, name: "Postman" },
+    ],
+  },
+];
 
 export const Tech = () => {
-  const variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0 }
-  };
-
-  const techs = [
-    { icon: <BiLogoNodejs className="text-green-500" />, name: "Node.js" },
-    { icon: <BiLogoJavascript className="text-yellow-400" />, name: "JavaScript" },
-    { icon: <BiLogoHtml5 className="text-orange-500" />, name: "HTML5" },
-    { icon: <BiLogoCss3 className="text-blue-500" />, name: "CSS3" },
-    { icon: <BiLogoTailwindCss className="text-sky-500" />, name: "Tailwind CSS" },
-    { icon: <SiReact className="text-cyan-400" />, name: "React" },
-    { icon: <SiNextdotjs className="text-white" />, name: "Next.js" },
-    { icon: <SiRedux className="text-purple-500" />, name: "Redux" },
-    { icon: <SiPostman className="text-orange-600" />, name: "Postman" },
-    { icon: <SiMysql className="text-blue-700" />, name: "MySQL" },
-    { icon: <SiPython className="text-yellow-500" />, name: "Python" },
-    { icon: <SiTypescript className="text-blue-400" />, name: "TypeScript" },
-    { icon: <SiExpress className="text-gray-400" />, name: "Express" },
-    { icon: <SiMongodb className="text-green-600" />, name: "MongoDB" },
-    { icon: <SiFirebase className="text-yellow-500" />, name: "Firebase" },
-  ];
-
   return (
-    <div id="tech" className="flex min-h-[70vh] w-full flex-col items-center justify-center py-20">
-      <motion.h1
-        variants={variants}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration: 0.5 }}
-        className="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent text-4xl md:text-6xl mb-10"
-        // className="text-4xl font-light text-white md:text-6xl"
-      >
-        What can i do?
-      </motion.h1>
+    <section
+      id="tech"
+      className="border-t border-[#252A34] bg-[#0F1217]/50"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <p className="text-sm font-medium text-[#C8A25A] mb-3">
+              Technical Stack
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-[#F2EFE9]">
+              Tools I work with.
+            </h2>
+          </div>
+          <p className="text-sm text-[#7D7A72] max-w-sm">
+            Focused on the modern JavaScript ecosystem with practical full-stack foundations.
+          </p>
+        </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-10 p-5">
-        {techs.map((tech, index) => (
-          <motion.div
-            key={index}
-            variants={variants}
-            initial="hidden"
-            whileInView="visible"
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center gap-2"
-          >
-            <div className="cursor-pointer transition-all duration-300 hover:-translate-y-5 text-[50px] sm:text-[70px] md:text-[90px]">
-              {tech.icon}
-            </div>
-            <p className="text-white text-lg font-medium">{tech.name}</p>
-          </motion.div>
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {tracks.map((track, tIdx) => (
+            <motion.div
+              key={track.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: tIdx * 0.08 }}
+              className="rounded-xl border border-[#252A34] bg-[#12151B] p-5 sm:p-6 flex flex-col justify-between"
+            >
+              <div>
+                <h3 className="font-display text-lg font-medium text-[#F2EFE9]">
+                  {track.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#7D7A72]">
+                  {track.description}
+                </p>
+              </div>
+
+              <ul className="mt-6 pt-5 border-t border-[#252A34] grid grid-cols-2 gap-y-3 gap-x-4">
+                {track.items.map(({ icon: Icon, name }) => (
+                  <li
+                    key={name}
+                    className="group flex items-center gap-2.5 text-sm text-[#B3AFA6] hover:text-[#F2EFE9] transition-colors"
+                  >
+                    <Icon
+                      size={17}
+                      className="text-[#C8A25A]/80 group-hover:text-[#C8A25A] transition-colors shrink-0"
+                    />
+                    <span className="truncate">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
-

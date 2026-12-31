@@ -1,82 +1,88 @@
-
-// import plantedTankImg from "../../assets/planted-tank.jpg";
-
-// const PlantedTank = () => {
-//   return (
-//     <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white px-4">
-//       <h1 className="text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-pink-500 mb-4">
-//         🚧 Under Construction
-//       </h1>
-//       <p className="text-lg opacity-70 mb-6 text-center">
-//         The Planted Tank page is coming soon! Stay tuned for my aquarium setups and awards.
-//       </p>
-
-//       <img
-//         src={plantedTankImg}
-//         alt="Planted Tank"
-//         className="rounded-lg shadow-lg max-w-md w-full mb-6 animate-pulse"
-//       />
-
-//       <div className="animate-pulse text-blue-500 text-4xl">
-//         ⏳
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default PlantedTank;
-
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import plantedtankImg from "../../assets/plantedtank.jpg";
+
+const pillars = [
+  {
+    title: "Aquascaping",
+    description:
+      "Composing hardscape stones, driftwood, and layered plant depth to create balanced natural layouts.",
+  },
+  {
+    title: "Rare Plants",
+    description:
+      "Cultivating healthy stems, mosses, and carpeting species with steady lighting and nutrients.",
+  },
+  {
+    title: "Aquatic Fauna",
+    description:
+      "Maintaining calm, thriving habitats for schooling fish, shrimp, and algae-eating companions.",
+  },
+];
 
 export const PlantedTank = () => {
   return (
-    <div className="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white min-h-screen pt-20">
-      {/* Hero */}
-      <section className="relative h-72 flex items-center justify-center bg-cover bg-center"
-        style={{ backgroundImage: "url('/assets/plantedtank.jpg')" }}>
-        <div className="absolute inset-0 bg-black/60" />
-        <motion.h1
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative z-10 text-5xl font-bold text-green-400"
-        >
-          Planted Tank
-        </motion.h1>
-      </section>
+    <div className="min-h-screen bg-[#0B0D10] text-[#F2EFE9] pt-24 pb-20">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        {/* Hero Banner */}
+        <section className="relative h-72 md:h-96 overflow-hidden rounded-xl border border-[#252A34] bg-[#12151B]">
+          <img
+            src={plantedtankImg}
+            alt="Planted aquarium ecosystem"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/90 via-[#0B0D10]/45 to-transparent"
+          />
+          <div className="absolute bottom-8 left-8 right-8">
+            <p className="text-xs font-medium text-[#C8A25A] mb-2">Living Craft</p>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="font-display text-4xl md:text-5xl font-medium text-[#F2EFE9]"
+            >
+              Planted Tank
+            </motion.h1>
+          </div>
+        </section>
 
-      {/* Description */}
-      <section className="max-w-4xl mx-auto py-12 px-6 text-center">
-        <p className="opacity-80 leading-relaxed">
-          Planted aquariums are living art pieces that combine design, biology, and
-          creativity. It’s about cultivating underwater ecosystems that thrive with life
-          and balance.
-        </p>
-      </section>
+        {/* Description */}
+        <section className="max-w-2xl py-12">
+          <p className="text-base leading-relaxed text-[#B3AFA6]">
+            Planted aquariums are living art pieces that blend design, biology, and patience. Every tank is a quiet underwater ecosystem cultivated to thrive in balance.
+          </p>
+        </section>
 
-      {/* Highlights */}
-      <section className="grid md:grid-cols-3 gap-6 px-8 pb-16">
-        {["Aquascaping", "Rare Plants", "Aquatic Fauna"].map((item, idx) => (
-          <motion.div
-            key={idx}
-            whileHover={{ scale: 1.05 }}
-            className="bg-gray-900/80 border border-gray-700 rounded-xl p-6 text-center"
-          >
-            <h2 className="text-xl text-green-400 font-semibold mb-2">{item}</h2>
-            <p className="text-sm opacity-70">
-              Focusing on {item.toLowerCase()} in planted tanks.
-            </p>
-          </motion.div>
-        ))}
-      </section>
+        {/* Pillars */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-14">
+          {pillars.map((item, idx) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="rounded-xl border border-[#252A34] bg-[#12151B] p-6"
+            >
+              <h2 className="font-display text-xl font-medium text-[#C8A25A] mb-2">
+                {item.title}
+              </h2>
+              <p className="text-sm leading-relaxed text-[#B3AFA6]">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
+        </section>
 
-      {/* Back */}
-      <div className="text-center pb-12">
         <Link
           to="/hobby"
-          className="px-6 py-2 rounded-lg bg-gradient-to-r from-green-400 to-pink-500 hover:opacity-90 transition-all"
+          className="inline-flex items-center gap-2 rounded-md border border-[#252A34] bg-[#12151B] px-5 py-2.5 text-sm font-medium text-[#F2EFE9] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
         >
-          ← Back to Hobbies
+          <ArrowLeft size={15} />
+          Back to Hobbies
         </Link>
       </div>
     </div>

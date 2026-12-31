@@ -65,38 +65,37 @@ export default function MyRunningGears() {
   }, [lightbox.isOpen]);
 
   return (
-    <div className="min-h-screen p-6 text-gray-300">
-      <h1 className="text-3xl font-semibold text-yellow-400 border-b border-gray-700 pb-2">
-        My Running Gears
-      </h1>
-      <p className="text-sm md:text-base text-gray-300 leading-relaxed mb-6">
-        A curated collection of my favorite running essentials: from shoes and watches to hydration packs and apparel. Every item here has been tested on the road, trail, and race day.
-      </p>
+    <div className="text-[#F2EFE9]">
+      <div className="mb-6 pb-4 border-b border-[#252A34]">
+        <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9]">
+          My Running Gears
+        </h2>
+        <p className="mt-2.5 text-sm sm:text-base text-[#B3AFA6] leading-relaxed max-w-3xl">
+          A curated collection of my favorite running essentials: shoes, GPS watch, and hydration gear tested on the road and race day.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
         {gears.map((item, idx) => (
           <div
-            key={idx}
-            className="rounded-lg shadow-lg overflow-hidden cursor-pointer"
+            key={item.title}
+            onClick={() => openLightbox(idx)}
+            className="flex flex-col rounded-xl border border-[#252A34] bg-[#12151B] overflow-hidden cursor-pointer hover:border-[#C8A25A]/70 transition-colors"
           >
-            {/* Image */}
-            <div
-              className="w-full h-64 overflow-hidden"
-              onClick={() => openLightbox(idx)}
-            >
+            <div className="w-full h-52 sm:h-56 bg-[#171B22] p-4 flex items-center justify-center">
               <img
                 src={item.src}
                 alt={item.title}
-                className="w-full h-56 object-contain transition-transform duration-300 hover:scale-105"
+                referrerPolicy="no-referrer"
+                className="max-h-full max-w-full object-contain rounded-md"
               />
             </div>
-            {/* Title & Description */}
-            <div className="p-2 text-center">
-              <h4 className="text-indigo-300 font-semibold">
+            <div className="p-5 flex-1">
+              <h3 className="font-display text-lg font-medium text-[#C8A25A]">
                 {item.title}
-              </h4>
+              </h3>
               {item.description && (
-                <p className="text-gray-300 text-sm">{item.description}</p>
+                <p className="text-[#B3AFA6] text-sm mt-2 leading-relaxed">{item.description}</p>
               )}
             </div>
           </div>

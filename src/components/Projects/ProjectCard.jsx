@@ -1,139 +1,73 @@
-// import { useState } from "react";
-// import { motion } from "framer-motion";
-// import Modal from "./Modal";
-
-// const ProjectCard = ({ project }) => {
-//   const [isModalOpen, setIsModalOpen] = useState(false);
-
-//   return (
-//     <>
-//       <motion.div 
-//         className="flex flex-col items-center gap-8 md:flex-row md:gap-12 w-full"
-//         whileHover={{ y: -5 }}
-//         transition={{ type: "spring", stiffness: 100 }}
-//       >
-//         <img 
-//           src={project.image} 
-//           alt={project.projectsName} 
-//           className="w-full max-w-[90%] md:max-w-[300px] cursor-pointer rounded-2xl transition-all duration-300" 
-//         />
-        
-//         <div className="flex flex-col gap-5 text-center md:text-left max-w-lg">
-//           <div className="flex flex-col gap-3">
-//             <h3 className="text-xl font-semibold">{project.projectsName}</h3>
-//             <p className="text-gray-400">{project.Description}</p>
-//           </div>
-//           <div className="flex flex-wrap justify-center md:justify-start gap-3">
-//             {project.Technologies.map((tech, index) => (
-//               <span key={index} className="rounded-lg bg-black p-2 text-white text-sm md:text-base">
-//                 {tech}
-//               </span>
-//             ))}
-//           </div>
-          
-//           <div className="flex gap-4 mt-4">
-//             <motion.button 
-//               onClick={() => setIsModalOpen(true)}
-//               whileHover={{ scale: 1.05, backgroundColor: "#6366F1", boxShadow: "0px 4px 10px rgba(99, 102, 241, 0.5)" }}
-//               whileTap={{ scale: 0.95 }}
-//               className="px-5 py-2 border border-indigo-600 bg-black text-white text-sm font-bold rounded-lg shadow-md transition-all duration-300 hover:shadow-lg"
-//             >
-//               View Details
-//             </motion.button>
-//             <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
-//               <motion.button 
-//                 whileHover={{ scale: 1.05, backgroundColor: "#FF9800", boxShadow: "0px 4px 10px rgba(255, 152, 0, 0.5)" }}
-//                 whileTap={{ scale: 0.95 }}
-//                 className="px-5 py-2 border border-orange-500 bg-black text-white text-sm font-bold rounded-lg shadow-md transition-all duration-300 hover:shadow-lg"
-//               >
-//                 Live Link
-//               </motion.button>
-//             </a>
-//           </div>
-//         </div>
-//       </motion.div>
-
-//       <Modal
-//         isOpen={isModalOpen}
-//         onClose={() => setIsModalOpen(false)}
-//         project={project}
-//       />
-//     </>
-//   );
-// };
-
-// export default ProjectCard;
-
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Modal from "./Modal";
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, index = 0 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <>
-      <motion.div
-        className="flex flex-col items-center gap-8 md:flex-row md:gap-12 w-full max-w-[600px]"
-        whileHover={{ y: -5 }}
-        transition={{ type: "spring", stiffness: 100 }}
+      <motion.article
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.45, delay: index * 0.06 }}
+        className="group flex flex-col overflow-hidden rounded-xl border border-[#252A34] bg-[#12151B] hover:border-[#343B48] transition-colors duration-200"
       >
-        <img
-          src={project.image}
-          alt={project.projectsName}
-          className="w-full md:w-1/2 cursor-pointer rounded-2xl transition-all duration-300"
-        />
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          aria-label={`View details for ${project.projectsName}`}
+          className="relative aspect-[16/10] w-full overflow-hidden bg-[#171B22] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25A]"
+        >
+          <img
+            src={project.image}
+            alt={project.projectsName}
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#12151B]/60 to-transparent"
+          />
+        </button>
 
-        <div className="flex flex-col gap-5 text-center md:text-left w-full md:w-1/2">
-          <div className="flex flex-col gap-3">
-            <h3 className="text-xl font-semibold">{project.projectsName}</h3>
+        <div className="flex flex-1 flex-col p-6">
+          {/* Unboxed dot-separated stack metadata */}
+          <p className="text-xs text-[#7D7A72] truncate">
+            {project.Technologies.slice(0, 4).join(" · ")}
+          </p>
 
-            {/* Description - one line */}
-            <p className="text-gray-400 truncate">{project.Description}</p>
-          </div>
+          <h3 className="mt-2 font-display text-2xl font-medium text-[#F2EFE9]">
+            {project.projectsName}
+          </h3>
 
-          {/* Technologies - show max 4 */}
-          <div className="flex flex-wrap gap-2">
-            {project.Technologies.slice(0, 4).map((tech, index) => (
-              <span
-                key={index}
-                className="rounded-lg bg-black p-1 text-white text-xs md:text-sm"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <p className="mt-2.5 text-sm leading-relaxed text-[#B3AFA6] line-clamp-2">
+            {project.Description}
+          </p>
 
-          <div className="flex gap-4 mt-4 justify-center md:justify-start">
-            <motion.button
+          <div className="mt-auto pt-6 flex items-center justify-between gap-4 border-t border-[#252A34] mt-6">
+            <button
+              type="button"
               onClick={() => setIsModalOpen(true)}
-              whileHover={{
-                scale: 1.05,
-                backgroundColor: "#6366F1",
-                boxShadow: "0px 4px 10px rgba(99, 102, 241, 0.5)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="px-5 py-2 border border-indigo-600 bg-black text-white text-sm font-bold rounded-lg shadow-md transition-all duration-300 hover:shadow-lg"
+              className="rounded-md bg-[#C8A25A] px-4 py-2 text-xs font-semibold text-[#0B0D10] hover:bg-[#D9B66F] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25A]"
             >
               View Details
-            </motion.button>
+            </button>
 
-            <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "#FF9800",
-                  boxShadow: "0px 4px 10px rgba(255, 152, 0, 0.5)",
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="px-5 py-2 border border-orange-500 bg-black text-white text-sm font-bold rounded-lg shadow-md transition-all duration-300 hover:shadow-lg"
-              >
-                Live Link
-              </motion.button>
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F2EFE9] hover:text-[#C8A25A] transition-colors whitespace-nowrap"
+            >
+              Live Site
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
-      </motion.div>
+      </motion.article>
 
       <Modal
         isOpen={isModalOpen}
@@ -145,5 +79,3 @@ const ProjectCard = ({ project }) => {
 };
 
 export default ProjectCard;
-
-

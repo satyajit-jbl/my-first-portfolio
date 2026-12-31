@@ -1,71 +1,55 @@
-// /* eslint-disable react/no-unescaped-entities */
-
-
-// export const Contact = () => {
-//     return (
-//         <div id="contact" className="flex min-h-[70vh] min-w-full items-center justify-center">
-//             <div className="flex flex-col items-center justify-center gap-3 space-y-6 p-14">
-//                 <h1 className="text-center text-5xl md:text-7xl">
-//                     <span className="bg-gradient-to-r from-indigo-500 to-blue-500 bg-clip-text text-transparent">Get in Touch</span>
-//                 </h1>
-//                 <p className="text-center text-lg font-semibold text-gray-500">
-//                 Want to chat? Click this button to send me an email at satyajit_jbl@yahoo.com, or feel free to call me at +8801819864771(WhatsApp). I'll respond as soon as possible!
-//                 </p>
-//                 <a href="mailto:satyajit_jbl@yahoo.com" className="text-nowrap rounded-lg border border-indigo-600 bg-black px-5 py-3 text-lg font-bold text-white shadow-lg shadow-indigo-700 transition-all duration-300 hover:shadow-xl hover:shadow-indigo-600">Contact Me</a>
-//             </div>
-//         </div>
-//     )
-// }
-
-/* eslint-disable react/no-unescaped-entities */
+import { Mail, MessageCircle } from "lucide-react";
+import { FaDiscord } from "react-icons/fa";
 
 export const Contact = () => {
-    return (
-        <div id="contact" className="flex min-h-[70vh] min-w-full items-center justify-center">
-            <div className="flex flex-col items-center justify-center gap-3 space-y-6 p-14">
-                <h1 className="text-center font-bold whitespace-nowrap text-[clamp(2rem,5vw,5rem)]">
-                    <span className="bg-gradient-to-r from-indigo-500 to-blue-500 bg-clip-text text-transparent">
-                        Get in Touch
-                    </span>
-                </h1>
-                {/* <h1 className="text-center text-5xl md:text-7xl">
-          <span className="bg-gradient-to-r from-indigo-500 to-blue-500 bg-clip-text text-transparent">
-            Get in Touch
-          </span>
-        </h1> */}
-                <p className="text-center text-lg font-semibold text-gray-500">
-                    Want to chat? Click a button below to reach me via email, WhatsApp, or Discord. I'll respond as soon as possible!
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 mt-4">
-                    {/* Email */}
-                    <a
-                        href="mailto:satyajit_jbl@yahoo.com"
-                        className="rounded-lg border border-indigo-600 bg-black px-5 py-3 text-lg font-bold text-white shadow-lg shadow-indigo-700 transition-all duration-300 hover:shadow-xl hover:shadow-indigo-600"
-                    >
-                        Email Me
-                    </a>
+  return (
+    <section
+      id="contact"
+      className="border-t border-[#252A34] bg-[#0F1217]/60"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-16 sm:py-24 lg:py-28">
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-[#C8A25A] mb-3">
+            Contact
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#F2EFE9]">
+            Let’s start a conversation.
+          </h2>
+          <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#B3AFA6]">
+            Whether you’d like to collaborate on a web project, talk about rare coins and stamps, or connect about marathon running, feel free to reach out through email, WhatsApp, or Discord.
+          </p>
 
-                    {/* WhatsApp */}
-                    <a
-                        href="https://wa.me/8801819864771"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-lg border border-green-600 bg-green-500 px-5 py-3 text-lg font-bold text-white shadow-lg shadow-green-700 transition-all duration-300 hover:shadow-xl hover:shadow-green-600"
-                    >
-                        WhatsApp
-                    </a>
+          <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+            <a
+              href="mailto:satyajit_jbl@yahoo.com"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C8A25A] px-6 py-3 min-h-[44px] text-sm font-semibold text-[#0B0D10] hover:bg-[#D9B66F] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25A]"
+            >
+              <Mail size={16} />
+              Email Me
+            </a>
 
-                    {/* Discord */}
-                    <a
-                        href="https://discord.com/users/1256318855937134744"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-lg border border-purple-600 bg-purple-500 px-5 py-3 text-lg font-bold text-white shadow-lg shadow-purple-700 transition-all duration-300 hover:shadow-xl hover:shadow-purple-600"
-                    >
-                        Discord
-                    </a>
-                </div>
-            </div>
+            <a
+              href="https://wa.me/8801819864771"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#252A34] bg-[#12151B] px-5 py-3 min-h-[44px] text-sm font-medium text-[#F2EFE9] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors whitespace-nowrap"
+            >
+              <MessageCircle size={16} />
+              WhatsApp
+            </a>
+
+            <a
+              href="https://discord.com/users/1256318855937134744"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#252A34] bg-[#12151B] px-5 py-3 min-h-[44px] text-sm font-medium text-[#F2EFE9] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors whitespace-nowrap"
+            >
+              <FaDiscord size={17} />
+              Discord
+            </a>
+          </div>
         </div>
-    );
+      </div>
+    </section>
+  );
 };

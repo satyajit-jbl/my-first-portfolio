@@ -1,34 +1,113 @@
+import { Link } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white py-8 px-6 md:px-16">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between text-center md:text-left">
-        {/* Left Section */}
-        <div>
-          <h2 className="text-2xl font-bold text-indigo-400">Satyajit Ghosh</h2>
-          <p className="text-gray-400 text-sm mt-2">
-            MERN Stack Developer | Passionate about building innovative web applications.
-          </p>
+    <footer className="border-t border-[#252A34] bg-[#0B0D10] text-[#B3AFA6]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-12 sm:py-14">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:items-start">
+          {/* Brand Column */}
+          <div className="md:col-span-5">
+            <Link
+              to="/"
+              className="font-display text-xl font-semibold text-[#F2EFE9] hover:text-[#C8A25A] transition-colors"
+            >
+              Satyajit Ghosh
+            </Link>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#7D7A72]">
+              Full-stack developer with 15 years in banking and finance. Driven by clean architecture, historical collecting, endurance running, and visual storytelling.
+            </p>
+          </div>
+
+          {/* Navigation Column */}
+          <div className="md:col-span-4">
+            <h3 className="text-xs font-semibold tracking-wider text-[#F2EFE9] mb-4">
+              Explore
+            </h3>
+            <ul className="grid grid-cols-2 gap-y-2.5 gap-x-6 text-sm">
+              <li>
+                <HashLink smooth to="/#about" className="hover:text-[#C8A25A] transition-colors">
+                  About
+                </HashLink>
+              </li>
+              <li>
+                <Link to="/numismatics" className="hover:text-[#C8A25A] transition-colors">
+                  Numismatics
+                </Link>
+              </li>
+              <li>
+                <HashLink smooth to="/#projects" className="hover:text-[#C8A25A] transition-colors">
+                  Projects
+                </HashLink>
+              </li>
+              <li>
+                <Link to="/philately" className="hover:text-[#C8A25A] transition-colors">
+                  Philately
+                </Link>
+              </li>
+              <li>
+                <HashLink smooth to="/#tech" className="hover:text-[#C8A25A] transition-colors">
+                  Skills
+                </HashLink>
+              </li>
+              <li>
+                <Link to="/marathon" className="hover:text-[#C8A25A] transition-colors">
+                  Marathon
+                </Link>
+              </li>
+              <li>
+                <HashLink smooth to="/#contact" className="hover:text-[#C8A25A] transition-colors">
+                  Contact
+                </HashLink>
+              </li>
+              <li>
+                <Link to="/photography" className="hover:text-[#C8A25A] transition-colors">
+                  Photography
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Connect Column */}
+          <div className="md:col-span-3 md:flex md:flex-col md:items-end">
+            <h3 className="text-xs font-semibold tracking-wider text-[#F2EFE9] mb-4">
+              Connect
+            </h3>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://github.com/satyajit-jbl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#252A34] text-[#B3AFA6] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
+              >
+                <FaGithub size={17} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/satyajit-ghosh-09a165329/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#252A34] text-[#B3AFA6] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
+              >
+                <FaLinkedin size={17} />
+              </a>
+              <a
+                href="mailto:satyajit_jbl@yahoo.com"
+                aria-label="Send email"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#252A34] text-[#B3AFA6] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
+              >
+                <FaEnvelope size={16} />
+              </a>
+            </div>
+          </div>
         </div>
 
-        {/* Right Section - Social Links */}
-        <div className="flex gap-6 mt-6 md:mt-0">
-          <a href="https://github.com/yourgithub" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-400 transition-all duration-300 text-2xl">
-            <FaGithub />
-          </a>
-          <a href="https://linkedin.com/in/yourlinkedin" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-400 transition-all duration-300 text-2xl">
-            <FaLinkedin />
-          </a>
-          <a href="mailto:satyajit_jbl@yahoo.com" className="text-gray-400 hover:text-indigo-400 transition-all duration-300 text-2xl">
-            <FaEnvelope />
-          </a>
+        <div className="mt-12 pt-6 border-t border-[#252A34] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7D7A72]">
+          <p className="font-mono tabular-nums">© {new Date().getFullYear()} Satyajit Ghosh. All rights reserved.</p>
+          <p>Built with React & Tailwind CSS</p>
         </div>
-      </div>
-
-      {/* Bottom Section */}
-      <div className="border-t border-gray-700 mt-6 pt-4 text-center text-gray-500 text-sm">
-        © {new Date().getFullYear()} Satyajit Ghosh. All rights reserved.
       </div>
     </footer>
   );

@@ -1,265 +1,64 @@
-
-// import { useEffect, useState } from "react";
-// import { BASE_URL } from "../../../utils/config";
-
-// export default function AdminDashboard() {
-//   const [pending, setPending] = useState([]);
-//   const [loading, setLoading] = useState(false);
-
-//   const formatDistance = (val) => {
-//     if (Array.isArray(val)) return val.join(", ");
-//     if (typeof val === "string") return val;
-//     return "-";
-//   };
-
-//   const fetchPending = async () => {
-//     setLoading(true);
-//     try {
-//       let adminPwd = sessionStorage.getItem("admin_pwd") || null;
-//       if (!adminPwd) {
-//         adminPwd = prompt("Enter admin password to view pending actions:");
-//         if (!adminPwd) {
-//           setLoading(false);
-//           return;
-//         }
-//         sessionStorage.setItem("admin_pwd", adminPwd);
-//       }
-
-//       const res = await fetch(`${BASE_URL}/events/pending`, {
-//         headers: { "x-admin-secret": adminPwd },
-//       });
-
-//       if (res.status === 403) {
-//         sessionStorage.removeItem("admin_pwd");
-//         alert("Incorrect admin password");
-//         setLoading(false);
-//         return;
-//       }
-
-//       const data = await res.json();
-//       setPending(data);
-//     } catch (err) {
-//       console.error(err);
-//       alert("Failed to load pending items");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchPending();
-//   }, []);
-
-//   const approve = async (id) => {
-//     const pwd = sessionStorage.getItem("admin_pwd") || prompt("Enter admin password to approve:");
-//     if (!pwd) return;
-//     try {
-//       const res = await fetch(`${BASE_URL}/events/${id}/approve`, {
-//         method: "PUT",
-//         headers: { "x-admin-secret": pwd },
-//       });
-//       if (res.status === 403) {
-//         sessionStorage.removeItem("admin_pwd");
-//         alert("Incorrect password");
-//         return;
-//       }
-//       const data = await res.json();
-//       alert(data.message);
-//       fetchPending();
-//     } catch (err) {
-//       console.error(err);
-//       alert("Failed to approve");
-//     }
-//   };
-
-//   const reject = async (id) => {
-//     const pwd = sessionStorage.getItem("admin_pwd") || prompt("Enter admin password to reject:");
-//     if (!pwd) return;
-//     try {
-//       const res = await fetch(`${BASE_URL}/events/${id}/reject`, {
-//         method: "DELETE",
-//         headers: { "x-admin-secret": pwd },
-//       });
-//       if (res.status === 403) {
-//         sessionStorage.removeItem("admin_pwd");
-//         alert("Incorrect password");
-//         return;
-//       }
-//       const data = await res.json();
-//       alert(data.message);
-//       fetchPending();
-//     } catch (err) {
-//       console.error(err);
-//       alert("Failed to reject");
-//     }
-//   };
-
-//   const renderChangeRow = (label, oldValue, newValue) => {
-//     if (oldValue === newValue) return null;
-//     return (
-//       <tr>
-//         <td className="font-semibold pr-2">{label}</td>
-//         <td className="text-red-400 line-through">{oldValue || "-"}</td>
-//         <td className="text-green-400">{newValue || "-"}</td>
-//       </tr>
-//     );
-//   };
-
-//   const getRequestDate = (item) => {
-//     return item.requestedAt
-//       ? new Date(item.requestedAt).toLocaleString()
-//       : "-";
-//   };
-
-//   return (
-//     <div className="min-h-screen p-4 text-gray-100">
-//       <div className="max-w-5xl mx-auto">
-//         <h1 className="text-3xl font-bold text-yellow-400 mb-6">
-//           🛠️ Admin — Pending Actions
-//         </h1>
-
-//         {loading ? (
-//           <p>Loading pending actions...</p>
-//         ) : pending.length === 0 ? (
-//           <p>No pending items.</p>
-//         ) : (
-//           pending.map((item) => {
-//             const action = item.pendingAction;
-//             const oldData = item;
-//             const newData = item.pendingData;
-
-//             return (
-//               <div
-//                 key={item._id}
-//                 className=" p-4 rounded mb-4 border border-gray-700"
-//               >
-//                 <h2 className="text-xl font-semibold mb-2">
-//                   {action === "create" && "🟢 New Event Pending Approval"}
-//                   {action === "update" && "🟡 Event Update Pending Approval"}
-//                   {action === "delete" && "🔴 Deletion Request Pending Approval"}
-//                 </h2>
-
-//                 <p className="text-sm text-gray-400 mb-2">
-//                   ID: {item._id} | Requested on: {getRequestDate(item)}
-//                 </p>
-
-//                 {action === "create" && (
-//                   <div className="p-3 rounded">
-//                     <p className="text-yellow-300 font-semibold mb-2">
-//                       New Event Details:
-//                     </p>
-//                     <p>Name: {newData?.name}</p>
-//                     <p>Date: {newData?.date}</p>
-//                     <p>Location: {newData?.location}</p>
-//                     <p>Distance: {formatDistance(newData?.distance)}</p>
-//                     <p>Organizer: {newData?.organizer}</p>
-//                   </div>
-//                 )}
-
-//                 {action === "update" && (
-//                   <div className="bg-[#08152d] p-3 rounded">
-//                     <p className="text-yellow-300 font-semibold mb-2">
-//                       Update Summary (Before → After)
-//                     </p>
-//                     <table className="text-sm w-full">
-//                       <tbody>
-//                         {renderChangeRow("Name", oldData.name, newData.name)}
-//                         {renderChangeRow("Date", oldData.date, newData.date)}
-//                         {renderChangeRow("Location", oldData.location, newData.location)}
-//                         {renderChangeRow(
-//                           "Distance",
-//                           formatDistance(oldData.distance),
-//                           formatDistance(newData.distance)
-//                         )}
-//                         {renderChangeRow("Organizer", oldData.organizer, newData.organizer)}
-//                         {renderChangeRow(
-//                           "Deadline",
-//                           oldData.registrationDeadline,
-//                           newData.registrationDeadline
-//                         )}
-//                       </tbody>
-//                     </table>
-//                   </div>
-//                 )}
-
-//                 {action === "delete" && (
-//                   <div className="bg-[#240b0b] p-3 rounded">
-//                     <p className="text-red-300 font-semibold mb-2">
-//                       This event will be permanently deleted:
-//                     </p>
-//                     <p>Name: {oldData.name}</p>
-//                     <p>Date: {oldData.date}</p>
-//                     <p>Location: {oldData.location}</p>
-//                     <p>Distance: {formatDistance(oldData.distance)}</p>
-//                     <p>Organizer: {oldData.organizer}</p>
-//                   </div>
-//                 )}
-
-//                 <div className="flex gap-3 mt-3">
-//                   <button
-//                     onClick={() => approve(item._id)}
-//                     className="bg-green-500 px-3 py-1 rounded hover:bg-green-600"
-//                   >
-//                     ✅ Approve
-//                   </button>
-//                   <button
-//                     onClick={() => reject(item._id)}
-//                     className="bg-red-500 px-3 py-1 rounded hover:bg-red-600"
-//                   >
-//                     ❌ Reject
-//                   </button>
-//                 </div>
-//               </div>
-//             );
-//           })
-//         )}
-//       </div>
-//     </div>
-//   );
-// }
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { BASE_URL } from "../../../utils/config";
+import { Lock, RefreshCw, Check, X } from "lucide-react";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
-import "animate.css";
+
+const swalWithTheme = Swal.mixin({
+  background: "#12151B",
+  color: "#F2EFE9",
+  customClass: {
+    popup: "rounded-xl shadow-2xl border border-[#252A34]",
+    title: "font-display text-[#F2EFE9] font-medium",
+    htmlContainer: "text-[#B3AFA6]",
+    confirmButton:
+      "bg-[#C8A25A] text-[#0B0D10] font-semibold px-5 py-2.5 rounded-md hover:bg-[#D9B66F] transition-colors focus:outline-none mx-1",
+    cancelButton:
+      "bg-[#171B22] text-[#F2EFE9] border border-[#252A34] px-5 py-2.5 rounded-md hover:border-[#C8A25A] transition-colors focus:outline-none mx-1",
+  },
+  buttonsStyling: false,
+});
+
+const Toast = swalWithTheme.mixin({
+  toast: true,
+  position: "top-end",
+  showConfirmButton: false,
+  timer: 3000,
+  timerProgressBar: true,
+  customClass: {
+    popup: "bg-[#12151B] text-[#F2EFE9] border border-[#252A34] rounded-lg shadow-xl",
+  },
+});
+
+const formatDistance = (val) => {
+  if (Array.isArray(val)) return val.join(", ");
+  if (typeof val === "string") return val;
+  return "-";
+};
+
+const getRequestDate = (item) =>
+  item.requestedAt ? new Date(item.requestedAt).toLocaleString() : "-";
+
+const actionMeta = {
+  create: {
+    label: "New Event Pending Approval",
+    tone: "text-emerald-400",
+  },
+  update: {
+    label: "Event Update Pending Approval",
+    tone: "text-[#C8A25A]",
+  },
+  delete: {
+    label: "Deletion Request Pending Approval",
+    tone: "text-rose-400",
+  },
+};
 
 export default function AdminDashboard() {
   const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [needsAuth, setNeedsAuth] = useState(false);
 
-  // 🌙 SweetAlert2 with theme
-  const swalWithTheme = Swal.mixin({
-    background: "#0b132b",
-    color: "#f8f9fa",
-    confirmButtonColor: "#facc15", // yellow accent
-    cancelButtonColor: "#6b7280", // neutral gray
-    showClass: {
-      popup: "animate__animated animate__fadeInDown",
-    },
-    hideClass: {
-      popup: "animate__animated animate__fadeOutUp",
-    },
-  });
-
-  // 🔔 Toast notification setup
-  const Toast = Swal.mixin({
-    toast: true,
-    position: "top-end",
-    background: "#0b132b",
-    color: "#f8f9fa",
-    showConfirmButton: false,
-    timer: 3000,
-    timerProgressBar: true,
-    showClass: {
-      popup: "animate__animated animate__fadeInRight",
-    },
-    hideClass: {
-      popup: "animate__animated animate__fadeOutRight",
-    },
-  });
-
-  // 🧩 Utility alerts
   const showAlert = (title, text, icon = "info", timer = 3000) => {
     swalWithTheme.fire({
       title,
@@ -272,15 +71,14 @@ export default function AdminDashboard() {
     });
   };
 
-  // 🔹 Confirm before approving or rejecting
   const confirmAction = async (type) => {
     const res = await swalWithTheme.fire({
-      title: type === "approve" ? "✅ Approve Event?" : "❌ Reject Event?",
+      title: type === "approve" ? "Approve Event?" : "Reject Event?",
       text:
         type === "approve"
-          ? "Are you sure you want to approve this event?"
-          : "Are you sure you want to reject this event?",
-      icon: type === "approve" ? "success" : "error",
+          ? "Are you sure you want to approve this pending action?"
+          : "Are you sure you want to reject this pending action?",
+      icon: type === "approve" ? "question" : "warning",
       showCancelButton: true,
       confirmButtonText: type === "approve" ? "Yes, Approve" : "Yes, Reject",
       cancelButtonText: "Cancel",
@@ -288,27 +86,26 @@ export default function AdminDashboard() {
     return res.isConfirmed;
   };
 
-  const formatDistance = (val) => {
-    if (Array.isArray(val)) return val.join(", ");
-    if (typeof val === "string") return val;
-    return "-";
-  };
+  const promptPassword = useCallback(async () => {
+    const result = await swalWithTheme.fire({
+      title: "Enter Admin Password",
+      input: "password",
+      inputPlaceholder: "Enter your admin secret",
+      showCancelButton: true,
+      confirmButtonText: "Unlock",
+      cancelButtonText: "Cancel",
+    });
+    return result.value || null;
+  }, []);
 
-  const fetchPending = async () => {
+  const fetchPending = useCallback(async () => {
     setLoading(true);
     try {
       let adminPwd = sessionStorage.getItem("admin_pwd") || null;
       if (!adminPwd) {
-        adminPwd = await swalWithTheme
-          .fire({
-            title: "Enter Admin Password",
-            input: "password",
-            inputPlaceholder: "Enter your admin secret",
-            confirmButtonText: "Submit",
-          })
-          .then((res) => res.value);
-
+        adminPwd = await promptPassword();
         if (!adminPwd) {
+          setNeedsAuth(true);
           setLoading(false);
           return;
         }
@@ -321,115 +118,64 @@ export default function AdminDashboard() {
 
       if (res.status === 403) {
         sessionStorage.removeItem("admin_pwd");
-        showAlert("Access Denied", "Incorrect admin password", "error");
+        setNeedsAuth(true);
+        showAlert("Access Denied", "Incorrect admin password.", "error");
         setLoading(false);
         return;
       }
 
       const data = await res.json();
-      setPending(data);
+      setPending(Array.isArray(data) ? data : []);
+      setNeedsAuth(false);
     } catch (err) {
       console.error(err);
-      showAlert("Error", "Failed to load pending items", "error");
+      showAlert("Error", "Failed to load pending items.", "error");
     } finally {
       setLoading(false);
     }
-  };
+  }, [promptPassword]);
 
   useEffect(() => {
     fetchPending();
-  }, []);
+  }, [fetchPending]);
 
-  const approve = async (id) => {
-    const confirmed = await confirmAction("approve");
+  const handleAction = async (id, type) => {
+    const confirmed = await confirmAction(type);
     if (!confirmed) return;
 
-    const pwd =
-      sessionStorage.getItem("admin_pwd") ||
-      (await swalWithTheme
-        .fire({
-          title: "Enter Admin Password",
-          input: "password",
-          inputPlaceholder: "Enter your admin secret",
-          confirmButtonText: "Submit",
-        })
-        .then((res) => res.value));
-
+    const pwd = sessionStorage.getItem("admin_pwd") || (await promptPassword());
     if (!pwd) return;
 
+    const isApprove = type === "approve";
     try {
-      const res = await fetch(`${BASE_URL}/events/${id}/approve`, {
-        method: "PUT",
-        headers: { "x-admin-secret": pwd },
-      });
+      const res = await fetch(
+        `${BASE_URL}/events/${id}/${isApprove ? "approve" : "reject"}`,
+        {
+          method: isApprove ? "PUT" : "DELETE",
+          headers: { "x-admin-secret": pwd },
+        }
+      );
 
       if (res.status === 403) {
         sessionStorage.removeItem("admin_pwd");
-        Toast.fire({
-          icon: "error",
-          title: "Incorrect password ❌",
-        });
+        setNeedsAuth(true);
+        Toast.fire({ icon: "error", title: "Incorrect password." });
         return;
       }
 
       const data = await res.json();
       Toast.fire({
-        icon: "success",
-        title: data.message || "Event approved successfully ✅",
+        icon: isApprove ? "success" : "warning",
+        title:
+          data.message ||
+          (isApprove ? "Event approved successfully." : "Event rejected."),
       });
       fetchPending();
     } catch (err) {
       console.error(err);
       Toast.fire({
         icon: "error",
-        title: "Failed to approve event ❗",
-      });
-    }
-  };
-
-  const reject = async (id) => {
-    const confirmed = await confirmAction("reject");
-    if (!confirmed) return;
-
-    const pwd =
-      sessionStorage.getItem("admin_pwd") ||
-      (await swalWithTheme
-        .fire({
-          title: "Enter Admin Password",
-          input: "password",
-          inputPlaceholder: "Enter your admin secret",
-          confirmButtonText: "Submit",
-        })
-        .then((res) => res.value));
-
-    if (!pwd) return;
-
-    try {
-      const res = await fetch(`${BASE_URL}/events/${id}/reject`, {
-        method: "DELETE",
-        headers: { "x-admin-secret": pwd },
-      });
-
-      if (res.status === 403) {
-        sessionStorage.removeItem("admin_pwd");
-        Toast.fire({
-          icon: "error",
-          title: "Incorrect password ❌",
-        });
-        return;
-      }
-
-      const data = await res.json();
-      Toast.fire({
-        icon: "warning",
-        title: data.message || "Event rejected ⚠️",
-      });
-      fetchPending();
-    } catch (err) {
-      console.error(err);
-      Toast.fire({
-        icon: "error",
-        title: "Failed to reject event ❗",
+        title: isApprove ? "Failed to approve event." : "Failed to reject event.",
       });
     }
   };
@@ -437,71 +183,137 @@ export default function AdminDashboard() {
   const renderChangeRow = (label, oldValue, newValue) => {
     if (oldValue === newValue) return null;
     return (
-      <tr>
-        <td className="font-semibold pr-2">{label}</td>
-        <td className="text-red-400 line-through">{oldValue || "-"}</td>
-        <td className="text-green-400">{newValue || "-"}</td>
+      <tr className="border-t border-[#252A34]/70">
+        <td className="py-2 pr-4 font-medium text-[#F2EFE9]">{label}</td>
+        <td className="py-2 pr-4 text-rose-400/90 line-through">{oldValue || "-"}</td>
+        <td className="py-2 text-emerald-400">{newValue || "-"}</td>
       </tr>
     );
   };
 
-  const getRequestDate = (item) => {
-    return item.requestedAt
-      ? new Date(item.requestedAt).toLocaleString()
-      : "-";
-  };
-
   return (
-    <div className="min-h-screen p-4 text-gray-100">
-      <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl font-bold text-yellow-400 mb-6">
-          🛠️ Admin — Pending Actions
-        </h1>
+    <div className="text-[#F2EFE9]">
+      {/* Section Header */}
+      <div className="mb-6 pb-4 border-b border-[#252A34]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9]">
+              Admin — Pending Actions
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#B3AFA6] leading-relaxed max-w-2xl">
+              Review, approve, or reject submitted running event creations, updates, and deletion requests.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={fetchPending}
+            className="inline-flex items-center gap-2 rounded-md border border-[#252A34] bg-[#12151B] px-4 py-2 text-sm font-medium text-[#F2EFE9] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors whitespace-nowrap"
+          >
+            {needsAuth ? <Lock size={15} /> : <RefreshCw size={15} />}
+            {needsAuth ? "Unlock Admin" : "Refresh"}
+          </button>
+        </div>
+      </div>
 
-        {loading ? (
-          <p>Loading pending actions...</p>
-        ) : pending.length === 0 ? (
-          <p>No pending items.</p>
-        ) : (
-          pending.map((item) => {
+      {loading ? (
+        <div className="rounded-xl border border-[#252A34] bg-[#12151B] p-10 text-center text-sm text-[#B3AFA6]">
+          Loading pending actions…
+        </div>
+      ) : needsAuth ? (
+        <div className="rounded-xl border border-[#252A34] bg-[#12151B] p-10 text-center">
+          <div className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C8A25A]/30 bg-[#C8A25A]/10 text-[#C8A25A]">
+            <Lock size={18} />
+          </div>
+          <p className="font-display text-xl text-[#F2EFE9]">Admin Access Required</p>
+          <p className="mt-1.5 text-sm text-[#7D7A72]">
+            Enter the admin password to review pending event requests.
+          </p>
+          <button
+            type="button"
+            onClick={fetchPending}
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#C8A25A] px-5 py-2.5 text-sm font-semibold text-[#0B0D10] hover:bg-[#D9B66F] transition-colors"
+          >
+            Enter Password
+          </button>
+        </div>
+      ) : pending.length === 0 ? (
+        <div className="rounded-xl border border-[#252A34] bg-[#12151B] p-10 text-center">
+          <p className="font-display text-xl text-[#F2EFE9]">All Caught Up</p>
+          <p className="mt-1.5 text-sm text-[#7D7A72]">
+            There are no pending event actions awaiting review.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          {pending.map((item) => {
             const action = item.pendingAction;
+            const meta = actionMeta[action] || {
+              label: "Pending Action",
+              tone: "text-[#C8A25A]",
+            };
             const oldData = item;
-            const newData = item.pendingData;
+            const newData = item.pendingData || {};
 
             return (
-              <div
+              <article
                 key={item._id}
-                className="p-4 rounded mb-4 border border-gray-700"
+                className="rounded-xl border border-[#252A34] bg-[#12151B] p-5 sm:p-6"
               >
-                <h2 className="text-xl font-semibold mb-2">
-                  {action === "create" && "🟢 New Event Pending Approval"}
-                  {action === "update" && "🟡 Event Update Pending Approval"}
-                  {action === "delete" && "🔴 Deletion Request Pending Approval"}
-                </h2>
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#252A34]/70">
+                  <h3 className={`font-display text-lg sm:text-xl font-medium ${meta.tone}`}>
+                    {meta.label}
+                  </h3>
+                  <span className="font-mono text-xs tabular-nums text-[#7D7A72]">
+                    {getRequestDate(item)}
+                  </span>
+                </div>
 
-                <p className="text-sm text-gray-400 mb-2">
-                  ID: {item._id} | Requested on: {getRequestDate(item)}
+                <p className="mb-4 font-mono text-xs text-[#7D7A72] break-all">
+                  ID: {item._id}
                 </p>
 
                 {action === "create" && (
-                  <div className="p-3 rounded">
-                    <p className="text-yellow-300 font-semibold mb-2">
-                      New Event Details:
+                  <div className="rounded-lg bg-[#171B22] p-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                    <p>
+                      <span className="text-[#7D7A72]">Name: </span>
+                      <span className="text-[#F2EFE9]">{newData.name || "-"}</span>
                     </p>
-                    <p>Name: {newData?.name}</p>
-                    <p>Date: {newData?.date}</p>
-                    <p>Location: {newData?.location}</p>
-                    <p>Distance: {formatDistance(newData?.distance)}</p>
-                    <p>Organizer: {newData?.organizer}</p>
+                    <p>
+                      <span className="text-[#7D7A72]">Date: </span>
+                      <span className="font-mono text-xs tabular-nums text-[#F2EFE9]">
+                        {newData.date || "-"}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-[#7D7A72]">Location: </span>
+                      <span className="text-[#F2EFE9]">{newData.location || "-"}</span>
+                    </p>
+                    <p>
+                      <span className="text-[#7D7A72]">Distance: </span>
+                      <span className="font-mono text-xs tabular-nums text-[#C8A25A]">
+                        {formatDistance(newData.distance)}
+                      </span>
+                    </p>
+                    <p>
+                      <span className="text-[#7D7A72]">Organizer: </span>
+                      <span className="text-[#F2EFE9]">{newData.organizer || "-"}</span>
+                    </p>
                   </div>
                 )}
 
                 {action === "update" && (
-                  <div className="bg-[#08152d] p-3 rounded">
-                    <p className="text-yellow-300 font-semibold mb-2">
+                  <div className="rounded-lg bg-[#171B22] p-4 overflow-x-auto">
+                    <p className="text-xs font-medium text-[#C8A25A] mb-3">
                       Update Summary (Before → After)
                     </p>
-                    <table className="text-sm w-full">
+                    <table className="min-w-[460px] w-full text-left text-sm">
+                      <thead className="text-xs text-[#7D7A72]">
+                        <tr>
+                          <th className="pb-2 pr-4 font-medium">Field</th>
+                          <th className="pb-2 pr-4 font-medium">Before</th>
+                          <th className="pb-2 font-medium">After</th>
+                        </tr>
+                      </thead>
                       <tbody>
                         {renderChangeRow("Name", oldData.name, newData.name)}
                         {renderChangeRow("Date", oldData.date, newData.date)}
@@ -523,37 +335,43 @@ export default function AdminDashboard() {
                 )}
 
                 {action === "delete" && (
-                  <div className="bg-[#240b0b] p-3 rounded">
-                    <p className="text-red-300 font-semibold mb-2">
+                  <div className="rounded-lg border border-rose-500/25 bg-rose-950/20 p-4 text-sm">
+                    <p className="font-medium text-rose-400 mb-2">
                       This event will be permanently deleted:
                     </p>
-                    <p>Name: {oldData.name}</p>
-                    <p>Date: {oldData.date}</p>
-                    <p>Location: {oldData.location}</p>
-                    <p>Distance: {formatDistance(oldData.distance)}</p>
-                    <p>Organizer: {oldData.organizer}</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[#B3AFA6]">
+                      <p>Name: {oldData.name || "-"}</p>
+                      <p>Date: {oldData.date || "-"}</p>
+                      <p>Location: {oldData.location || "-"}</p>
+                      <p>Distance: {formatDistance(oldData.distance)}</p>
+                      <p>Organizer: {oldData.organizer || "-"}</p>
+                    </div>
                   </div>
                 )}
 
-                <div className="flex gap-3 mt-3">
+                <div className="mt-5 flex flex-wrap gap-2.5">
                   <button
-                    onClick={() => approve(item._id)}
-                    className="bg-green-500 px-3 py-1 rounded hover:bg-green-600"
+                    type="button"
+                    onClick={() => handleAction(item._id, "approve")}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#C8A25A] px-4 py-2 text-sm font-semibold text-[#0B0D10] hover:bg-[#D9B66F] transition-colors"
                   >
-                    ✅ Approve
+                    <Check size={16} />
+                    Approve
                   </button>
                   <button
-                    onClick={() => reject(item._id)}
-                    className="bg-red-500 px-3 py-1 rounded hover:bg-red-600"
+                    type="button"
+                    onClick={() => handleAction(item._id, "reject")}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#252A34] bg-[#171B22] px-4 py-2 text-sm font-medium text-rose-400 hover:border-rose-400/70 transition-colors"
                   >
-                    ❌ Reject
+                    <X size={16} />
+                    Reject
                   </button>
                 </div>
-              </div>
+              </article>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      )}
     </div>
   );
 }

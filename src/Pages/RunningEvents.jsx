@@ -198,67 +198,82 @@ export default function RunningEvents() {
   }, []);
 
   return (
-    <div className="min-h-screen p-6 text-gray-300">
-            <h1 className="text-3xl font-semibold text-yellow-400 border-b border-gray-700 pb-2">
-                Running Events
-            </h1>
-            <p className="text-sm md:text-base text-gray-300 leading-relaxed mb-6">
-               “Every stride tells a story, every run holds a memory. From the bustling streets of Chattogram to the serene beauty of Maheshkhali Island, each event brought new challenges, breathtaking views, and the joy of running with amazing companions. These images capture not just the races, but the laughter, the energy, and the unforgettable moments that made every kilometer special. A journey of passion, perseverance, and sweet memories that I’ll cherish forever.”
-            </p>
-    <div>
+    <div className="text-[#F2EFE9]">
+      <div className="mb-6 pb-4 border-b border-[#252A34]">
+        <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9]">
+          Running Events
+        </h2>
+        <p className="mt-2.5 text-sm sm:text-base text-[#B3AFA6] leading-relaxed max-w-3xl">
+          Every stride tells a story, every run holds a memory—from the streets of Chattogram to Maheshkhali Island and Cox’s Bazar.
+        </p>
+      </div>
+
       {/* Events Grid */}
       <div
         ref={containerRef}
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-auto scroll-smooth touch-pan-x"
+        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"
       >
         {currentEvents.map((event, index) => (
           <div
             key={index}
-            className="bg-black/40 border border-gray-700 rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 min-w-[250px]"
+            className="flex flex-col overflow-hidden rounded-xl border border-[#252A34] bg-[#12151B] hover:border-[#C8A25A]/60 transition-colors"
           >
             <img
               src={event.image}
               alt={event.name}
-              className="w-full h-72 object-cover rounded-t-2xl"
+              referrerPolicy="no-referrer"
+              className="w-full h-56 sm:h-64 object-cover"
             />
-            <div className="p-4">
-              <h3 className="text-xl font-semibold text-yellow-400 mb-1">{event.name}</h3>
-              <p className="text-sm text-gray-400">{event.date} • {event.location}</p>
-              <p className="text-gray-300 mt-2 text-sm">{event.description}</p>
+            <div className="p-5 flex-1 flex flex-col">
+              <p className="text-xs text-[#C8A25A] mb-1">
+                {event.date} · {event.location}
+              </p>
+              <h3 className="font-display text-lg sm:text-xl font-medium text-[#F2EFE9]">
+                {event.name}
+              </h3>
+              <p className="text-[#B3AFA6] mt-2 text-sm leading-relaxed">
+                {event.description}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Pagination */}
-      <div className="flex justify-center mt-6 space-x-2 flex-wrap">
-        <button
-          className="px-3 py-1 bg-gray-700 text-white rounded disabled:opacity-50"
-          onClick={() => setCurrentPage((prev) => prev - 1)}
-          disabled={currentPage === 1}
-        >
-          Prev
-        </button>
-        {[...Array(totalPages)].map((_, i) => (
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center mt-8 gap-2 flex-wrap">
           <button
-            key={i}
-            className={`px-3 py-1 rounded ${
-              currentPage === i + 1 ? "bg-yellow-400 text-black" : "bg-gray-700 text-white"
-            }`}
-            onClick={() => setCurrentPage(i + 1)}
+            type="button"
+            className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#252A34] bg-[#12151B] text-[#F2EFE9] hover:border-[#C8A25A] disabled:opacity-40 transition-colors"
+            onClick={() => setCurrentPage((prev) => prev - 1)}
+            disabled={currentPage === 1}
           >
-            {i + 1}
+            Prev
           </button>
-        ))}
-        <button
-          className="px-3 py-1 bg-gray-700 text-white rounded disabled:opacity-50"
-          onClick={() => setCurrentPage((prev) => prev + 1)}
-          disabled={currentPage === totalPages}
-        >
-          Next
-        </button>
-      </div>
-    </div>
+          {[...Array(totalPages)].map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`min-w-[36px] px-3 py-2 text-xs font-mono tabular-nums rounded-md transition-colors ${
+                currentPage === i + 1
+                  ? "bg-[#C8A25A] text-[#0B0D10] font-semibold"
+                  : "border border-[#252A34] bg-[#12151B] text-[#B3AFA6] hover:border-[#C8A25A]"
+              }`}
+              onClick={() => setCurrentPage(i + 1)}
+            >
+              {i + 1}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="px-3.5 py-2 text-xs font-medium rounded-md border border-[#252A34] bg-[#12151B] text-[#F2EFE9] hover:border-[#C8A25A] disabled:opacity-40 transition-colors"
+            onClick={() => setCurrentPage((prev) => prev + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 }
