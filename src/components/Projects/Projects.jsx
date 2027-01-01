@@ -7,7 +7,7 @@ export const Projects = () => {
       id="projects"
       className="border-t border-[#252A34] bg-[#0B0D10]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-28">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <p className="text-sm font-medium text-[#C8A25A] mb-3">

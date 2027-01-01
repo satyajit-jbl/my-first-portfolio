@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 export const Footer = () => {
   return (
     <footer className="border-t border-[#252A34] bg-[#0B0D10] text-[#B3AFA6]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-12 sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:items-start">
           {/* Brand Column */}
           <div className="md:col-span-5">

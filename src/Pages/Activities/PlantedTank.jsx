@@ -24,7 +24,7 @@ const pillars = [
 export const PlantedTank = () => {
   return (
     <div className="min-h-screen bg-[#0B0D10] text-[#F2EFE9] pt-24 pb-20">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
         {/* Hero Banner */}
         <section className="relative h-72 md:h-96 overflow-hidden rounded-xl border border-[#252A34] bg-[#12151B]">
           <img

@@ -7,7 +7,7 @@ export const Contact = () => {
       id="contact"
       className="border-t border-[#252A34] bg-[#0F1217]/60"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-16 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-24 lg:py-28">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-[#C8A25A] mb-3">
             Contact

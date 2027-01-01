@@ -54,7 +54,7 @@ const hobbies = [
 export const Hobby = () => {
   return (
     <div className="min-h-screen bg-[#0B0D10] text-[#F2EFE9] pt-24 sm:pt-28 pb-20 sm:pb-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}

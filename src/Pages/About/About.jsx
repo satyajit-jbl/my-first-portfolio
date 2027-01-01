@@ -10,7 +10,7 @@ export const About = () => {
       id="about"
       className="border-t border-[#252A34] bg-[#0F1217]/60"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Portrait */}
           <motion.div

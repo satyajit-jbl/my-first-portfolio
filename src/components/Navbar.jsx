@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
 import { Menu, X } from "lucide-react";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 const navLinks = [
   { name: "Home", to: "/#home", isHash: true },
@@ -95,7 +96,7 @@ export const Navbar = () => {
           : "bg-[#0B0D10]/82 backdrop-blur-sm border-b border-[#252A34]/60"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-6 lg:px-10">
         {/* Zone 1: Custom brass coin-seal monogram emblem */}
         <Link
           to="/"
@@ -128,7 +129,7 @@ export const Navbar = () => {
 
         {/* Zone 3: Single primary action */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
+          {/* <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
@@ -136,8 +137,34 @@ export const Navbar = () => {
             className="hidden md:inline-flex items-center justify-center rounded-md border border-[#C8A25A]/70 bg-transparent md:px-3.5 lg:px-4 py-2 text-xs font-semibold tracking-wide text-[#C8A25A] hover:bg-[#C8A25A] hover:text-[#0B0D10] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25A]"
           >
             Resume
-          </a>
-
+          </a> */}
+<div className="flex items-center gap-4">
+              <a
+                href="https://github.com/satyajit-jbl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#252A34] text-[#B3AFA6] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
+              >
+                <FaGithub size={17} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/satyajit-ghosh-09a165329/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#252A34] text-[#B3AFA6] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
+              >
+                <FaLinkedin size={17} />
+              </a>
+              <a
+                href="mailto:satyajit_jbl@yahoo.com"
+                aria-label="Send email"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#252A34] text-[#B3AFA6] hover:border-[#C8A25A] hover:text-[#C8A25A] transition-colors"
+              >
+                <FaEnvelope size={16} />
+              </a>
+            </div>
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
