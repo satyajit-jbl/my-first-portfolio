@@ -49,6 +49,15 @@ const hobbies = [
     image: plantedtank,
     link: "/planted-tank",
   },
+  {
+    title: "Mountaineering",
+    subtitle: "Everest Base Camp · High Altitude",
+    description:
+      "High-altitude trekking through Himalayan valleys, glacial moraines, and prayer-flag ridges—documented along the trail.",
+    image:
+      "https://i.ibb.co.com/v60x5Lnq/529672306-10238698352817996-4795023224238807778-n.jpg",
+    link: "/mountaineering",
+  },
 ];
 
 export const Hobby = () => {

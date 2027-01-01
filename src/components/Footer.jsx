@@ -1,11 +1,56 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaEye } from "react-icons/fa";
+import { BASE_URL } from "../utils/config";
+
+const VISITOR_SESSION_KEY = "site_visitor_counted";
 
 export const Footer = () => {
+  const [visitorCount, setVisitorCount] = useState(null);
+  const hasRequestedRef = useRef(false);
+
+  useEffect(() => {
+    if (hasRequestedRef.current) return;
+    hasRequestedRef.current = true;
+
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(VISITOR_SESSION_KEY) === "1";
+      if (!alreadyCounted) {
+        sessionStorage.setItem(VISITOR_SESSION_KEY, "1");
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts
+    }
+
+    const endpoint = alreadyCounted
+      ? `${BASE_URL}/visitors`
+      : `${BASE_URL}/visitors/hit`;
+
+    fetch(endpoint, { method: alreadyCounted ? "GET" : "POST" })
+      .then((res) =>
+        res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))
+      )
+      .then((data) => {
+        if (typeof data?.count === "number") {
+          setVisitorCount(data.count);
+        }
+      })
+      .catch(() => {
+        if (!alreadyCounted) {
+          try {
+            sessionStorage.removeItem(VISITOR_SESSION_KEY);
+          } catch {
+            // Ignore storage access errors
+          }
+        }
+      });
+  }, []);
+
   return (
     <footer className="border-t border-[#252A34] bg-[#0B0D10] text-[#B3AFA6]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 sm:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:items-start">
           {/* Brand Column */}
           <div className="md:col-span-5">
@@ -106,7 +151,14 @@ export const Footer = () => {
 
         <div className="mt-12 pt-6 border-t border-[#252A34] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7D7A72]">
           <p className="font-mono tabular-nums">© {new Date().getFullYear()} Satyajit Ghosh. All rights reserved.</p>
-          <p>Built with React & Tailwind CSS</p>
+          <p className="inline-flex items-center gap-2 font-mono tabular-nums text-[#B3AFA6]">
+            <FaEye size={13} className="text-[#C8A25A]" aria-hidden="true" />
+            <span>
+              {visitorCount !== null
+                ? `${visitorCount.toLocaleString()} ${visitorCount === 1 ? "Visitor" : "Visitors"}`
+                : "Visitors: —"}
+            </span>
+          </p>
         </div>
       </div>
     </footer>

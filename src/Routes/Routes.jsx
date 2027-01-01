@@ -33,6 +33,7 @@ import MarathonAwards from "../Pages/Activities/Marathon/MarathonAwards";
 import RunningEventsUpdate from "../Pages/Activities/Marathon/RunningEventsUpdate";
 import AdminDashboard from "../Pages/Activities/Marathon/AdminDashboard";
 import MyRunningGears from "../Pages/Activities/Marathon/MyRunningGears";
+import { Mountaineering } from "../Pages/Activities/Mountaineering";
 
 export const router = createBrowserRouter([
   {
@@ -41,26 +42,26 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/about", element: <About /> },
-      { 
-        path: "/philately", 
+      {
+        path: "/philately",
         element: <Philately />,
         children: [
           { path: "rare-stamps", element: <RareStamps /> },
           { path: "first-day-covers", element: <FirstDayCovers /> },
           { path: "expo-visit", element: <ExpoVisit /> },
           { path: "awards", element: <PhilatelyAwards /> },
-        ], 
+        ],
       },
-      { 
-        path: "/numismatics", 
+      {
+        path: "/numismatics",
         element: <Numismatics />,
         children: [
-          {index: true, element: <Coins/>},
+          { index: true, element: <Coins /> },
           { path: "coins", element: <Coins /> },
           { path: "banknotes", element: <Banknotes /> },
           { path: "awards", element: <Awards /> },
           { path: "exhibitions", element: <Exhibitions /> },
-        ], 
+        ],
       },
       {
         path: "/photography",
@@ -74,8 +75,8 @@ export const router = createBrowserRouter([
           { path: "random", element: <Random /> },
         ],
       },
-      { 
-        path: "/marathon", 
+      {
+        path: "/marathon",
         element: <Marathon />, children: [
           { index: true, element: <RunningEvents /> },
           { path: "events", element: <RunningEvents /> },
@@ -85,9 +86,18 @@ export const router = createBrowserRouter([
           { path: "update", element: <RunningEventsUpdate /> },
           { path: "admin", element: <AdminDashboard /> },
           // { path: "strava", element: <StravaActivities /> },
-        ], 
+        ],
       },
       { path: "/planted-tank", element: <PlantedTank /> },
+      {
+        path: "/mountaineering",
+        element: <Mountaineering />,
+        children: [
+          { path: "base-camp", element: <Mountaineering /> },
+          { path: "trails", element: <Mountaineering /> },
+          { path: "culture", element: <Mountaineering /> },
+        ],
+      },
       { path: "/achievements", element: <Achievements /> },
       { path: "/contact", element: <Contact /> },
       { path: "/hobby", element: <Hobby /> },

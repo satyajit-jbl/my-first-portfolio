@@ -6,7 +6,7 @@ import numismaticsImg from "../assets/numismatics.jpg";
 import philatelyImg from "../assets/philately.jpg";
 import runImg from "../assets/run.jpg";
 import photographyImg from "../assets/photography.jpg";
-import plantedtankImg from "../assets/plantedtank.jpg";
+// import plantedtankImg from "../assets/plantedtank.jpg";
 
 const pursuits = [
   {
@@ -17,6 +17,16 @@ const pursuits = [
     image: numismaticsImg,
     link: "/numismatics",
     span: "sm:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[260px] sm:min-h-[300px] lg:min-h-[420px]",
+  },
+  {
+    title: "Mountaineering",
+    subtitle: "Everest Base Camp · Peaks",
+    description:
+      "Trekking across the Khumbu Valley, glacial ridges, and high Himalayan passes.",
+    image:
+      "https://i.ibb.co.com/v60x5Lnq/529672306-10238698352817996-4795023224238807778-n.jpg",
+    link: "/mountaineering",
+    span: "min-h-[220px] sm:min-h-[210px]",
   },
   {
     title: "Philately",
@@ -42,14 +52,14 @@ const pursuits = [
     link: "/photography",
     span: "sm:col-span-2 lg:col-span-2 min-h-[240px] sm:min-h-[230px]",
   },
-  {
-    title: "Planted Tanks",
-    subtitle: "Aquascaping · Ecosystems",
-    description: "Living underwater landscapes built with patience and balance.",
-    image: plantedtankImg,
-    link: "/planted-tank",
-    span: "sm:col-span-2 lg:col-span-1 min-h-[220px] sm:min-h-[230px]",
-  },
+  // {
+  //   title: "Planted Tanks",
+  //   subtitle: "Aquascaping · Ecosystems",
+  //   description: "Living underwater landscapes built with patience and balance.",
+  //   image: plantedtankImg,
+  //   link: "/planted-tank",
+  //   span: "sm:col-span-2 lg:col-span-1 min-h-[220px] sm:min-h-[230px]",
+  // },
 ];
 
 export const HobbyShowcase = () => {
