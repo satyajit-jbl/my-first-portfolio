@@ -52,7 +52,7 @@ export const EducationalQualification = () => {
                   <p className="mt-1 text-sm text-[#B3AFA6]">
                     {edu.field}
                     <span className="mx-2 text-[#7D7A72]" aria-hidden="true">·</span>
-                    <span className="text-[#7D7A72]">{edu.institution}</span>
+                    {/* <span className="text-[#7D7A72]">{edu.institution}</span> */}
                   </p>
                 </div>
                 <span className="font-mono text-sm tabular-nums text-[#C8A25A] shrink-0">

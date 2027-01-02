@@ -15,8 +15,8 @@ const SLIDE_DURATION_MS = 2200;
 const highlights = [
   { value: "15+ Years", label: "Banking & Finance Background" },
   { value: "MERN Stack", label: "React · Node.js · MongoDB" },
-  { value: "20+ Years", label: "Collecting Coins · Stamps · Banknotes · Historical Documents" },
-  { value: "100 KM", label: "Passionate Ultra Runner · Completed 100K" },
+  { value: "20+ Years", label: "Numismatics & Philately" },
+  { value: "100 KM", label: "Ultra Run Completed" },
 ];
 
 const heroSlides = [

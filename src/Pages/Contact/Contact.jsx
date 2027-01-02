@@ -13,10 +13,10 @@ export const Contact = () => {
             Contact
           </p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#F2EFE9]">
-            Let’s start a conversation.
+            Let’s start a conversation
           </h2>
           <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#B3AFA6]">
-            Whether you’d like to collaborate on a web project, talk about rare coins and stamps, or connect about marathon running, feel free to reach out through email, WhatsApp, or Discord.
+            Whether you'd like to collaborate on a web project, discuss rare coins and stamps, or connect over endurance sports, mountaineering, and outdoor adventures, feel free to reach out.
           </p>
 
           <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
